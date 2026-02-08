@@ -1,0 +1,32 @@
+@page "/home/error"
+@model IdentityServer.Pages.Home.ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4>⚠️ Authentication Error</h4>
+            </div>
+            <div class="card-body">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">
+                        <strong>Error:</strong> @Model.ErrorMessage
+                    </div>
+                }
+                else
+                {
+                    <p>An authentication error occurred. Please try again.</p>
+                }
+                
+                <div class="mt-4">
+                    <a asp-page="/Account/Login" class="btn btn-primary">Try Login Again</a>
+                    <a asp-page="/Index" class="btn btn-secondary">Go Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

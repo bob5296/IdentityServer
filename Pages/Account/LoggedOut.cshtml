@@ -1,0 +1,56 @@
+@page
+@model IdentityServer.Pages.Account.LoggedOutModel
+@{
+    ViewData["Title"] = "Logged Out";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h2>✅ Logged Out</h2>
+            </div>
+            <div class="card-body text-center">
+                <p class="lead">You have successfully logged out.</p>
+
+                @if (!string.IsNullOrEmpty(Model.ClientName))
+                {
+                    <p class="text-muted">
+                        You have been logged out of <strong>@Model.ClientName</strong>.
+                    </p>
+                }
+
+                <hr />
+
+                <div class="d-grid gap-2 col-6 mx-auto">
+                    @if (!string.IsNullOrEmpty(Model.PostLogoutRedirectUri))
+                    {
+                        <a href="@Model.PostLogoutRedirectUri" class="btn btn-primary">
+                            Return to @(Model.ClientName ?? "Application")
+                        </a>
+                    }
+                    <a href="/Account/Login" class="btn btn-outline-primary">Login Again</a>
+                    <a href="/" class="btn btn-secondary">Go to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Front-channel logout support - notifies other clients *@
+@if (!string.IsNullOrEmpty(Model.SignOutIframeUrl))
+{
+    <iframe width="0" height="0" class="signout" src="@Model.SignOutIframeUrl"></iframe>
+}
+
+@section Scripts {
+    @if (Model.AutomaticRedirectAfterSignOut && !string.IsNullOrEmpty(Model.PostLogoutRedirectUri))
+    {
+        <script>
+            // Auto-redirect after 3 seconds
+            setTimeout(function() {
+                window.location.href = '@Model.PostLogoutRedirectUri';
+            }, 3000);
+        </script>
+    }
+}
